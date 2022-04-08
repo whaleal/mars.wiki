@@ -21,7 +21,7 @@ Mars使用Java注释的特性来描述Java对象如何被持久化到MongoDB数�
 
 
  
-###@Id
+### ~@Id
 
  
 @Id注释指示Mars 哪个字段用作文档ID,@Id注释是必需的。如果试图持久保存对象(其@Id注释的字段为null)，则Mars 会自动生成ID值。
