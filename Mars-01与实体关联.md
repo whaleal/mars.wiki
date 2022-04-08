@@ -21,7 +21,7 @@ Mars使用Java注释的特性来描述Java对象如何被持久化到MongoDB数�
 
 
  
-### ~@Id
+### @Id
 
  
 @Id注释指示Mars 哪个字段用作文档ID,@Id注释是必需的。如果试图持久保存对象(其@Id注释的字段为null)，则Mars 会自动生成ID值。
@@ -38,18 +38,18 @@ Mars使用Java注释的特性来描述Java对象如何被持久化到MongoDB数�
 
 
  
-###@Property
+### @Property
 
 
  
-类属性标记@ Property注释， 表明为此属性在MongoDB数据库取一个别名。
+类属性标记@Property注释， 表明为此属性在MongoDB数据库取一个别名。
 
 
  
-###@Transient
+### @PropIgnore
 
 
-类属性标记@Transient注释则表明这个字段将不被持久化到数据库。
+类属性标记@PropIgnore注释则表明这个字段将不被持久化到数据库。
 
 ## Mars编程模型
  
