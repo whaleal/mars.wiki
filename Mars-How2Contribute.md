@@ -1,0 +1,93 @@
+mars是一个开放的项目，有很多开发人员参与其中。你也可以成为其中一份子。这里介绍如何参与mars开发。
+
+# 安装git相关软件 <br/>
+* git有命令行和图形工具，强烈推荐你用命令行工具。
+
+* eclipse的git插件 <br/>
+Eclispe自带的egit插件，在Eclipse 4.2之前的版本非常不稳定，不推荐使用，在Eclipse 4.2中，也偶发bug，仍然不推荐使用。
+
+* git的官方站点
+http://git-scm.com/ <br/>
+官方站点有文档和命令行工具下载，需要翻墙，自己想办法解决。
+
+# Fork
+* 第1步 Fork自己的仓库<br>
+从whaleal/mars项目中fork一个你自己的仓库
+
+mars的官方仓库是：
+https://github.com/whaleal/mars
+
+fork之后，你的个人仓库是：
+https://github.com/my_account/mars 
+
+# 开发并且提交代码
+
+* clone
+首先要从github上下载代码到本地，你需要执行如下命令：
+<pre>
+git clone https://github.com/my_account/mars.git 
+cd mars
+</pre>
+
+* commit
+当你修改代码之后，需要commit到本地仓库，执行的命令如下：
+<pre>
+git add --all
+git commit -a -m '修改原因，相关说明信息'
+</pre>
+建议你的不同的修改，分别做不同的commit。
+
+* push
+执行git commit之后，只是提交到了本机的仓库，而不是github上你账号的仓库。你需要执行push命令，把commit提交到服务器。
+<pre>
+git push
+</pre>
+
+# 上游仓库
+* 添加远程仓库 <br>
+<pre>
+git remote add upstream https://github.com/whaleal/mars.git 
+</pre> 
+
+* 更新远程代码：
+<pre>
+git pull upstream
+</pre>
+
+* 将远程代码合并到本地仓库
+<pre>
+git merge upstream/master
+</pre>
+
+* 将代码提交自己的仓库
+<pre>
+git push
+</pre>
+
+# 保存密码 
+每次push都需要输入密码很麻烦，你可以执行如下命令保存密码：
+<pre>
+git config --global credential.helper cache
+git config credential.helper 'cache --timeout=360000'
+</pre>
+
+# pull request
+登陆github，在你自己的账号中的仓库中点击pull request，就会要求你输入pull request的原因和详细信息，你确认之后。mars的owner就会收到并且审查，审查通过就会合并到主干上。
+
+# 提示
+本地快速编译，去掉生成javadoc和testcase，节省时间。建议对页面修改时这么编译，如果修改java代码，请不要跳过testcase。
+<pre>
+mvn install -Dmaven.javadoc.skip=true -Dmaven.test.skip=true
+</pre>
+
+
+### 代码格式化
+
+请参照src/doc/目录中的格式化文件，导入至eclipse并启用，提交的代码必须按照此格式提交
+
+### commit
+不同目的进行的代码修改，进行分次提交，多个commit可以放到一个pullrequest里
+
+### commit msg
+内容要写具体点
+例如：add testcase --> 改成 add testcase for XXX class 之类的, 可以git log 就能明白做了什么, 而不是非要查看具体改了哪些文件才知道做了什么
