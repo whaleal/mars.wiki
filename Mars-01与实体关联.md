@@ -83,7 +83,7 @@ mars.insert(new MyEntity());
 
 ## 查询
 
-mars.findAll(new Query,MyEntity.class);
+mars.findAll(new Query(),MyEntity.class);
 
 
 

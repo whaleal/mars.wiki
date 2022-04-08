@@ -45,7 +45,7 @@ bucket默认为 fs ,相关接口中 有自选 buket  的接口
 
 可以使用 以下方式之一进行注入 
 ```
-@AutoWired
+@Autowired
 Mars  mars 
 
 @Resource
