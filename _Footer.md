@@ -1,1 +1,1 @@
-[鲸云社区支持](https://www.whaleal.com/)
+[鲸云社区支持](https://www.whaleal.com/) 

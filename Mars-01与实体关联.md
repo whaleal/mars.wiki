@@ -19,37 +19,46 @@ Mars 实体关联
 
 Mars使用Java注释的特性来描述Java对象如何被持久化到MongoDB数据库中去。以下是Mars比较常用的注释。
 
-
- 
-### @Id
-
- 
-@Id注释指示Mars 哪个字段用作文档ID,@Id注释是必需的。如果试图持久保存对象(其@Id注释的字段为null)，则Mars 会自动生成ID值。
-
-
- 
 ### @Entity
 
-
- 
 @Entity注释是必需的。其声明了在专用MongoDB集合上该类作为文档将持久保存。在默认情况下，Mars 使用类名称来命名集合。
 
 
-
-
+## 注解
+### @Id
  
+
+
+- 描述：文档主键注解
+@Id注释指示Mars 哪个字段用作文档ID,@Id注释是必需的。如果试图持久保存对象(其@Id注释的字段为null)，则Mars 会自动生成ID值。
+
+| 属性  | 类型    | 必须指定 | 默认值              | 描述         |
+| ----- | ------- | -------- | ------------------- | ------------ |
+| value | Class<?> | 否       | Object.class | 用于读取值映射类型 |
+
 ### @Property
 
-
- 
+- 描述：文档字段注解
 类属性标记@Property注释， 表明为此属性在MongoDB数据库取一个别名。
+
+| 属性    | 类型    | 必须指定 | 默认值                               | 描述                   |
+| ------- | ------- | -------- | ------------------------------------ | ---------------------- |
+| value   | String  | 否       | Object.class | 用于读取值映射类型 |
+
+### @Representation(BsonType.OBJECT_ID)
+- 描述：文档类型注解 如使用该注解必须指定值
+类属性标记@Representation。其申明了再专用MongoDB 集合上该属性将被修改为指定类型。
+
+| 属性    | 类型    | 必须指定 | 默认值                               | 描述                   |
+| ------- | ------- | -------- | ------------------------------------ | ---------------------- |
+| value   | BsonType  |是      | null  | 用于类型映射 |
 
 
  
 ### @PropIgnore
 
-
 类属性标记@PropIgnore注释则表明这个字段将不被持久化到数据库。
+
 
 ## Mars编程模型
  
@@ -71,19 +80,21 @@ public String name;
 
 
 ### 初始化 Mars 
-
+```
 Mars mars = new Mars(MongoClientSetting setting);
+```
+
 
 
 ### 持久化 
-
+```
 mars.insert(new MyEntity());
-
-
+```
 
 ## 查询
-
+```
 mars.findAll(new Query(),MyEntity.class);
+```
 
 
 
