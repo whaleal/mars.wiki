@@ -52,9 +52,9 @@ updateFirst 全部封装在Option 参数中
 
 |  方法类型   | Mars 方法  |Spring  方法   |
 |  ----  | ----  |----  |
-| update   | public <T> UpdateResult update(Query query, UpdateDefinition update, Class<T> entityClass) |UpdateResult updateMulti(Query query, UpdateDefinition update, Class<?> entityClass); |
-| update  | public <T> UpdateResult update(Query query, UpdateDefinition update, String collectionName) |	UpdateResult updateMulti(Query query, UpdateDefinition update, String collectionName); |
-| update  |  none |UpdateResult updateMulti(Query query, UpdateDefinition update, Class<?> entityClass, String collectionName); |
+| update  |public <T> UpdateResult update(Query query, UpdateDefinition update, Class<T> entityClass) |UpdateResult updateMulti(Query query, UpdateDefinition update, Class<?> entityClass); |
+| update  |public <T> UpdateResult update(Query query, UpdateDefinition update, String collectionName) |	UpdateResult updateMulti(Query query, UpdateDefinition update, String collectionName); |
+| update  | none |UpdateResult updateMulti(Query query, UpdateDefinition update, Class<?> entityClass, String collectionName); |
 | update  |public <T> UpdateResult update(Query query, UpdateDefinition update, Class<T> entityClass, UpdateOptions options)  |none |
 | update  |public <T> UpdateResult update(Query query, UpdateDefinition update, String collectionName, UpdateOptions options) |none |
 | update  |public <T> UpdateResult update( Query query, UpdateDefinition update, Class<T> entityClass, UpdateOptions options, String collectionName ); |none |
@@ -80,7 +80,7 @@ public <T> UpdateResult updateEntity( Query query, T entity, UpdateOptions optio
 |  方法类型   | Mars 方法  |Spring  方法   |
 |  ----  | ----  |----  |
 | findOne   |public <T> Optional<T> findOne(Query query, Class<T> entityClass) |<T> T findOne(Query query, Class<T> entityClass); |
-| findOne  | public <T> Optional<T> findOne( Query query, Class<T> entityClass, String collectionName )|<T> T findOne(Query query, Class<T> entityClass, String collectionName); |
+| findOne  | public <T> Optional<T> findOne(Query query, Class<T> entityClass, String collectionName )|<T> T findOne(Query query, Class<T> entityClass, String collectionName); |
 ### FindAll
 
 |  方法类型   | Mars 方法  |Spring  方法   |
