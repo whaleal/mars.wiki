@@ -63,10 +63,10 @@ updateFirst 全部封装在Option 参数中
 
 新增如下方法 以对象方式进行传参，同时解析到该对象对应的基础表信息  
 ```
-public <T> UpdateResult update(Query query, T entity) 
-public <T> UpdateResult update(Query query, T entity, UpdateOptions options)
-public <T> UpdateResult update( Query query, T entity, String collectionName )
-public <T> UpdateResult update( Query query, T entity, UpdateOptions options, String collectionName )
+public <T> UpdateResult updateEntity(Query query, T entity) 
+public <T> UpdateResult updateEntity(Query query, T entity, UpdateOptions options)
+public <T> UpdateResult updateEntity( Query query, T entity, String collectionName )
+public <T> UpdateResult updateEntity( Query query, T entity, UpdateOptions options, String collectionName )
 ```
 
 
