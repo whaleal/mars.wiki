@@ -2,7 +2,8 @@ Mars 是一个 MongoDB ORM/ODM 框架，包含MongoDB全部的操作，同时具
 
 # 快速入门
 ## 背景
-为什么会有这个项目，现阶段spring-data-mongo 封装较重，性能损耗较大，升级改动也较大，开发成本高。  
+为什么会有这个项目，现阶段spring-data-mongo 封装较重,性能损耗较大
+同时因为其和 Spring 框架的强绑定,导致升级改动也较大,开发成本高。  
 现阶段亟需一款稳定的成熟的轻量的ORM框架针对MongoDB基本操作进行封装，同时具备高性能，高容错性的特点。
 
 ## 简介
@@ -13,7 +14,6 @@ Mars 是一个 MongoDB ORM/ODM 框架，包含MongoDB全部的操作，同时具
 ##  版本信息 
 版本信息详见 [releases](https://github.com/whaleal/mars/releases)
 请修改相关pom  文件 
-
 
 ### 特点
 
@@ -54,7 +54,7 @@ maven central repository https://repo1.maven.org/maven2/com/whaleal/mars/
     compile group: 'com.whaleal.mars', name: 'mars-springboot', version: 'x.x.x'
     
 # 版本选择 
-推荐使用最新版本。
+推荐使用最新版本  
 mars-core   是本项目的核心包  
 mars-springboot  为 mars  与 springboot  集成相关的插件包  
 
@@ -62,4 +62,4 @@ mars-springboot  为 mars  与 springboot  集成相关的插件包
 [whaleal鲸云社区](https://www.whaleal.com)
 
 # 常见问题汇总
-https://github.com/whaleal/mars/issues
+[https://github.com/whaleal/mars/issues](https://github.com/whaleal/mars/issues)
