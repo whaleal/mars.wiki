@@ -97,4 +97,67 @@ mars.findAll(new Query(),MyEntity.class);
 ```
 
 
+## 示例 及基础相关的说明 
+
+在实际环境中不建议您使用如此多的注解 
+如果您的实体属性类型及字段名称 与 数据库内的文档保持一致的状态
+那么 在Mars  框架内部 他会自动的完成相应的映射 而且性能更高;
+如果您需要修改 数据存储的类型 或 存储字段的名称 那么您可能会使用到 @Representation 及 @Property 等注解
+
+tips:
+这个示例说明
+@Entity  注解表明这是个实体 ，他映射的表名为 student  
+@Id() 注解表明 以stuNo字段为主键 同时会自动映射到 mongoDB 数据库文档的 _id  字段   
+@Representation 注解表明 让 stuNo 这个字段映射为 OBJECT_ID 类型 而不是原始的 String  类型   
+@Property(value = "sex")  注解表明 需要修改这个字段的名称，以sex名称存储，而不是stuSex 名称  
+
+
+编写实体类 `Student.java`（此处使用了 [Lombok](https://www.projectlombok.org/) 简化代码）
+```java
+@Entity("student")
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Student {
+
+        @Id()
+        @Representation(BsonType.OBJECT_ID)
+        private String stuNo;
+    
+        private String classNo;
+    
+        private String stuName;
+    
+        private Integer stuAge;
+    
+        private Double stuHeight;
+    
+        @Property(value = "sex")
+        private Gender stuSex;
+    
+        @Property(value = "cscore")
+        private Double chineseScore;
+    
+        @Property(value = "mscore")
+        private Double mathScore;
+    
+        @Property(value = "escore")
+        private Double englishScore;
+
+}
+
+public enum Gender {
+
+    F("男"),
+    M("女");
+
+    String sex ;
+
+    Sex(String s) {
+        sex = s;
+    }
+
+}
+```
+
 
