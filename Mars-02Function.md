@@ -171,7 +171,15 @@ public <T> T findAndDelete(Query query ,Class<T> entityClass, String collectionN
 内部实现主要为基于 session 的 因果一致性考虑。  
 
 
+## 统计文档
 
+|  方法类型   | Mars 方法  |Spring  方法   |
+|  ----  | ----  |----  |
+| count  |   long count(Query query, Class<?> entityClass, String collectionName);| long count(Query query, Class<?> entityClass, String collectionName);|
+| count   | <T> long count( Query query, String collName); | <T> long count( Query query, String collName);|
+| count  |  <T> long count( Query query, Class<T> clazz);| <T> long count( Query query, Class<T> clazz);|
+| count   |<T> long estimatedCount( String collName); |<T> long estimatedCount( String collName);|
+| count  |  <T> long estimatedCount( Class<T> clazz);| <T> long estimatedCount( Class<T> clazz); |
 
 
 
