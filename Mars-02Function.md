@@ -175,6 +175,7 @@ public <T> T findAndDelete(Query query ,Class<T> entityClass, String collectionN
 
 |  方法类型   | Mars 方法  |Spring  方法   |
 |  ----  | ----  |----  |
+| count  |   long count(Query query, Class<?> entityClass, CountOptions countoptions ,String collectionName);| none|
 | count  |   long count(Query query, Class<?> entityClass, String collectionName);| long count(Query query, Class<?> entityClass, String collectionName);|
 | count   | <T> long count( Query query, String collName); | <T> long count( Query query, String collName);|
 | count  |  <T> long count( Query query, Class<T> clazz);| <T> long count( Query query, Class<T> clazz);|

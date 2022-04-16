@@ -9,7 +9,6 @@ Mars  Change Stream
 
 - 首先需要定义收到消息之后需要进行的处理，实现接口，并重写接口中的 onMessage 方法
 
-  
 ```java
 import com.mongodb.client.model.changestream.ChangeStreamDocument;
 import lombok.extern.slf4j.Slf4j;
