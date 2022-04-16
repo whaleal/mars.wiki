@@ -2,12 +2,11 @@ Mars Session  && Transcation 介绍
 
 
 ##  MarsSession
-MarsSession 是 ClientSession 的子类   
+`MarsSession` 是 `ClientSession` 的子类   
 
 
 ```
 MarsSession session = mars.startSession();
-
 ``` 
 
 MarsSession 同时也提供了 Mars 的所有功能  
@@ -25,19 +24,19 @@ MarsTranscation  是 一个MongoDB Transcation 开放接口
 ## Useage
 
 ```
-    mars.withTransaction(( session ) -> {
-            session.save(stu);
+mars.withTransaction(( session ) -> {
+        session.save(stu);
 
-            assertNull(mars.findAll(new Query(), Student.class).tryNext());
+        assertNull(mars.findAll(new Query(), Student.class).tryNext());
 
 
-            Update update = new Update().inc("stuAge", 13);
+        Update update = new Update().inc("stuAge", 13);
 
-            mars.update(new Query(), update, Student.class);
+        mars.update(new Query(), update, Student.class);
 
-            assertEquals(session.findAll(new Query(), Student.class).tryNext().getStuAge(), stu.getStuAge() + 13, 0.5);
+        assertEquals(session.findAll(new Query(), Student.class).tryNext().getStuAge(), stu.getStuAge() + 13, 0.5);
 
-            assertNull(mars.findAll(new Query(), Student.class).tryNext());
-            return null;
-        });
+        assertNull(mars.findAll(new Query(), Student.class).tryNext());
+        return null;
+    });
 ```

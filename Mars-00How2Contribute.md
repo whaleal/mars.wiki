@@ -82,8 +82,8 @@ mvn install -Dmaven.javadoc.skip=true -Dmaven.test.skip=true
 
 
 ### 代码格式化
-
-请参照src/doc/目录中的格式化文件，导入至eclipse并启用，提交的代码必须按照此格式提交
+不建议您格式化项目代码,可能会给项目带来较大的风险。
+如果您一定要这么做,请参照 IDEA 风格来格式化文件，导入至eclipse并启用，提交的代码必须按照此格式提交
 
 ### commit
 不同目的进行的代码修改，进行分次提交，多个commit可以放到一个pullrequest里

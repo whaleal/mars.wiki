@@ -1,7 +1,7 @@
 Mars提供了spring 的自动注入过程 
 
 # 配置spring
-mars-springboot 是一个标准的Spring Configuration。可以灵活进行对象注入 。
+`mars-springboot` 是一个标准的Spring Configuration。可以灵活进行对象注入 。
 
 引入相关依赖 
 ```

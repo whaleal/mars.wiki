@@ -18,19 +18,19 @@ Mars 的原生配置
 ### 通过client  及 databaseName 传入
 
 ```
-    Mars mars = new Mars(MongoClient mongoClient, String databaseName) ;
+Mars mars = new Mars(MongoClient mongoClient, String databaseName) ;
 
 ```
 ### 通过连接字符串对象 创建 
 
 ```
-     Mars mars = new  Mars(ConnectionString connectionString);
+Mars mars = new  Mars(ConnectionString connectionString);
 
 ```
 
 ### 通过MongoClientSettings 对象及数据库名去创建 
 ```
-      Mars mars = new Mars( MongoClientSettings clientSettings ,String databaseName);
+Mars mars = new Mars( MongoClientSettings clientSettings ,String databaseName);
 ```
 
 
@@ -40,10 +40,10 @@ Mars 的原生配置
 
 ### 相关设置样例
 
-    Mars.setWriteConcern( WriteConcern writeConcern ) ;
+Mars.setWriteConcern( WriteConcern writeConcern ) ;
 
-    Mars.setReadConcern( ReadConcern readConcern );
+Mars.setReadConcern( ReadConcern readConcern );
    
-    Mars.setReadPreference( ReadPreference readPerference );
+Mars.setReadPreference( ReadPreference readPerference );
 
 
