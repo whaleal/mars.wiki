@@ -91,3 +91,7 @@ mvn install -Dmaven.javadoc.skip=true -Dmaven.test.skip=true
 ### commit msg
 内容要写具体点
 例如：add testcase --> 改成 add testcase for XXX class 之类的, 可以git log 就能明白做了什么, 而不是非要查看具体改了哪些文件才知道做了什么
+
+### 分支说明 
+项目分为 main  分支和 dev  分支   
+代码修改提交请 全部提交到 dev  分支下。  
