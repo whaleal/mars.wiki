@@ -1,7 +1,7 @@
 Mars  Change Stream 
 
 ## 数据迁移ChangeStream
-> changeStream的原理就是使用 `消费者-生产者` 的模式，让一个线程去读取MongoDB中 opLog 的变更，然后将消息分发给其他的消费者
+> changeStream的原理就是使用 `消费者-生产者`的模式，让一个线程去读取MongoDB中 opLog 的变更，然后将消息分发给其他的消费者
 
 
 
@@ -87,18 +87,18 @@ public class SimpleListenerTest {
 
   
 ```
-    @Test
-    public void testWatch() {
-        Mars mars = new Mars("连接uri");
-        MongoCollection<Document> collection = mars.getDatabase().getCollection("test");
-        System.out.println(collection);
-        //对本collection进行监听，并且过滤操作的规则，只监听insert类型的操作
-        ChangeStreamIterable<Document> documents = collection.watch(asList(Aggregates.match(Filters.in("operationType", asList("insert")))))
-                .fullDocument(FullDocument.UPDATE_LOOKUP);
-        documents.forEach(doc -> {
-            System.out.println(doc);
-        });
-    }
+@Test
+public void testWatch() {
+    Mars mars = new Mars("连接uri");
+    MongoCollection<Document> collection = mars.getDatabase().getCollection("test");
+    System.out.println(collection);
+    //对本collection进行监听，并且过滤操作的规则，只监听insert类型的操作
+    ChangeStreamIterable<Document> documents = collection.watch(asList(Aggregates.match(Filters.in("operationType", asList("insert")))))
+            .fullDocument(FullDocument.UPDATE_LOOKUP);
+    documents.forEach(doc -> {
+        System.out.println(doc);
+    });
+}
 ```
 ### 在Spring容器内部使用
 

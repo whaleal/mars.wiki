@@ -1,21 +1,20 @@
 Mars提供了spring 的自动注入过程 
 
 # 配置spring
-`mars-springboot` 是一个标准的Spring Configuration。可以灵活进行对象注入 。
+`mars-springboot` 是一个标准的Spring AutoConfiguration,可以灵活进行对象注入 。
 
 引入相关依赖 
 ```
 <!-- https://mvnrepository.com/artifact/com.whaleal.mars/mars-springboot -->
-    <dependency>
-        <groupId>com.whaleal.mars</groupId>
-        <artifactId>mars-springboot</artifactId>
-        <version>x.x.x</version>
-    </dependency>
-
+<dependency>
+    <groupId>com.whaleal.mars</groupId>
+    <artifactId>mars-springboot</artifactId>
+    <version>x.x.x</version>
+</dependency>
 ```
 
 该模块会使用 spring-data 的相关配置进行依赖注入 。
-自动生成 Mars  mars 对象
+自动生成 `Mars  mars` 对象
 
 ## spring 相关的配置文件 示例
 
@@ -39,7 +38,7 @@ spring.data.mongodb.autoIndexCreation;
 
 gridfs 模块补充说明  
 database与连接通用配置的数据库保持一致  
-bucket默认为 fs ,相关接口中 有自选 buket  的接口  
+bucket默认为 fs ,在`Mars `相关接口中 有自选 `bucket` 的接口 。 
 
 ##  自动注入 
 
@@ -55,7 +54,8 @@ Mars  mars
 
 ##  与 spring 版本的兼容性 
 在 `mars-springboot` 中 引入了 `spring-boot-autoconfigure`
-其兼容性需要查看 `spring-boot-autoconfigure` 与spring 包的一致性
+其兼容性需要查看 `spring-boot-autoconfigure` 与  `spring` 包的兼容性  
+根据其内部依赖的版本自由选择 `mars-springboot`
 
 
 

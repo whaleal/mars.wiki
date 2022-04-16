@@ -59,8 +59,6 @@ ensureIndexes( Class< T > entityClass, String collectionName )
 
 
 ## 基于对象的索引 
-
-
 ## 基础对象 
 ### Index
 ```
@@ -85,7 +83,6 @@ List< Index > getIndexes( String collectionName )
 ```
  dropIndexes( String collectionName )
 ```
-
 
 ## 索引模块与自动加载索引 
 暂无 后续版本将设计

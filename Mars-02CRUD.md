@@ -1,8 +1,6 @@
 Mars 基础的增删改查样例
 
 
-
-
 ## 单个CRUD操作
 ```java
 @Slf4j
