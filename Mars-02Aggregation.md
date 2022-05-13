@@ -4,6 +4,9 @@ Mars  聚合操作说明及基础示例
 
 ### 生成聚合对象 
 创建 聚合对象 默认返回Document.class  
+```
+AggregationPipeline< Document > pipeline = AggregationPipeline.create();  
+```
 如需返回实体对象 则应该直接指定  
 ```
 AggregationPipeline< Student > pipeline = AggregationPipeline.create(Student.class);  
