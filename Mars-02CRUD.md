@@ -22,8 +22,8 @@ public class MarsCRUDTest {
         String key = "1";
         Optional<Student> student = mars.findOne(Query.query(Criteria.where("_id").is(key)), Student.class);
     }
-	//更新student表中_id为key的记录，修改它的stuName字段为yy
-	@Test
+	//更新student表中_id为key的记录，修改它的stuName字段为yy,updateOptions.multi false为单条更新
+        @Test
     public void testUpdate() {
         String key = "1";
         mars.update(Query.query(Criteria.where("_id").is(key)), Update.update("stuName", "yy"),Student.class,new UpdateOptions().multi(false),"student");
@@ -70,12 +70,20 @@ public class MarsCRUDTest {
     }
     
 	
-	//更新student表中_id为key的记录，修改它的stuName字段为yy
-	@Test
-    public void testUpdate() {
-        String key = "1";
-        mars.update(Query.query(Criteria.where("_id").is(key)), Update.update("stuName", "yy"),Student.class,new UpdateOptions().multi(false),"student");
+    //批量更新,更新表中姓名为yy全部学生的年龄为10 updateOptions.multi true 控制批量更新
+    @Test
+    public void testUpdateMulti(){
+        //构建query条件
+        Query query = new Query(Criteria.where("stuName").is("yy"));
+        //构建UpdateOptions对象，设定multi为true表示批量更新
+        UpdateOptions options = new UpdateOptions();
+        options.multi(true);
+        //构建更新条件
+        Update update = new Update();
+        update.set("stuAge",10);
+        mars.update(query,update, Book.class,options,"student");
     }
+    
 	//删除student集合中_id为key的记录
 	@Test
     public void testDeleteOne(){
